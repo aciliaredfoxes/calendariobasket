@@ -65,7 +65,7 @@ function day(iso){const s=new Date(iso+"T12:00:00").toLocaleDateString("it-IT",{
 function chips(){$("teams").innerHTML=["Tutte",...teams].map(t=>`<button class="chip${t===team?" on":""}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}
 function sc(r){if(r[8]==null||r[9]==null)return"";const k=r[8]>r[9]?"w":"l";return`<div class="r ${k}">${r[8]}<i>–</i>${r[9]}</div>`}
 function render(){
-  const rows=D.filter(r=>(team==="Tutte"||r[2]===team)&&(st==="Tutti"||r[6]===st)&&(past||r[0]>=today));
+  const rows=D.filter(r=>(team==="Tutte"||r[2]===team)&&(st==="Tutti"||r[6]===st)&&(past?r[6]==="Disputata":r[0]>=today));
   $("cnt").textContent=rows.length+(rows.length===1?" gara":" gare");
   if(!rows.length){$("list").innerHTML='<p class="e">Nessuna gara con questi filtri. Spunta &quot;Gare disputate&quot; per vedere anche quelle già giocate.</p>';return}
   let h="",cur="";
